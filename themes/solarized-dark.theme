@@ -1,0 +1,15 @@
+name=Solarized Dark
+description=Classic deep blue with cyan and golden accents
+background=#002B36
+surface=#073642
+surface_alt=#094451
+text=#EEE8D5
+text_muted=#839496
+border=#176070
+accent=#2AA198
+accent_hover=#93A1A1
+selected=#268BD2
+success=#859900
+warning=#B58900
+error=#DC322F
+is_dark=true

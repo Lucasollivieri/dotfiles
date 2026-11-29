@@ -1,0 +1,15 @@
+name=Catppuccin Mocha
+description=Rich dark mocha with lavender and mauve accents
+background=#1E1E2E
+surface=#181825
+surface_alt=#313244
+text=#CDD6F4
+text_muted=#9399B2
+border=#45475A
+accent=#CBA6F7
+accent_hover=#F5C2E7
+selected=#89B4FA
+success=#A6E3A1
+warning=#F9E2AF
+error=#F38BA8
+is_dark=true

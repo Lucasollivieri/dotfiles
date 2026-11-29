@@ -83,6 +83,11 @@ window,
   background-color: @accent;
   color: @bg_main;
   border-color: @accent_light;
+  font-weight: bold;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:checked {
+  background-color: @selected;
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button:active {

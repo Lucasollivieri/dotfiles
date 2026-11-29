@@ -1,9 +1,9 @@
 // -*- mode: jsonc -*-
 {
     "layer": "top",
-    "position": "top", 
+    "output": ["DP-1", "HDMI-A-1"],
+    "position": "top",
     "height": 42,
-    "width": 1920,
     "spacing": 0,
     "modules-left": [
         "custom/archlogo",

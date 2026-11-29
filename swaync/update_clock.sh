@@ -6,6 +6,12 @@ RUNTIME_CONFIG="$RUN_DIR/config.json"
 INTERVAL=15
 LAST_RX=0
 LAST_TX=0
+LOCK_FILE="${XDG_RUNTIME_DIR:-/run/user/$UID}/swaync/update_clock.lock"
+
+if ! mkdir "$LOCK_FILE" 2>/dev/null; then
+    exit 0
+fi
+trap 'rmdir "$LOCK_FILE" 2>/dev/null || true' EXIT
 
 command -v jq >/dev/null 2>&1 || exit 1
 mkdir -p "$RUN_DIR"
@@ -67,12 +73,17 @@ update_time() {
     LAST_RX=$rx
     LAST_TX=$tx
 
-    header="󰀄  ${user}@${host}\n󰥔  Uptime: ${uptime}  ·  Updates: ${updates}"
     if [ "$updates" = "--" ]; then
-        header="󰀄  ${user}@${host}\n󰥔  Uptime: ${uptime}  ·  Updates: unavailable"
+        printf -v header '󰀄  %s@%s\n󰥔  Uptime: %s  ·  Updates: unavailable' "$user" "$host" "$uptime"
+    else
+        printf -v header '󰀄  %s@%s\n󰥔  Uptime: %s  ·  Updates: %s' "$user" "$host" "$uptime" "$updates"
     fi
+    printf -v cpu_label 'CPU\n%s%%' "$cpu"
+    printf -v ram_label 'RAM\n%s%%' "$ram"
+    printf -v disk_label 'DISK\n%s%%' "$disk"
+    printf -v net_label 'NET\n%s' "$net"
     tmp=$(mktemp -p "$RUN_DIR" tmp.XXXXXX) || return 1
-    jq --arg h "$header" --arg cpu "CPU\n${cpu}%" --arg ram "RAM\n${ram}%" --arg disk "DISK\n${disk}%" --arg net "NET\n${net}" \
+    jq --arg h "$header" --arg cpu "$cpu_label" --arg ram "$ram_label" --arg disk "$disk_label" --arg net "$net_label" \
       '."widget-config"["label#header"].text = $h
        | ."widget-config"["buttons-grid#sysinfo-grid"].actions[0].label = $cpu
        | ."widget-config"["buttons-grid#sysinfo-grid"].actions[1].label = $ram

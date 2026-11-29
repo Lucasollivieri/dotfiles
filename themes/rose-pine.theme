@@ -1,0 +1,15 @@
+name=Rose Pine
+description=Muted dark plum with rose and gold highlights
+background=#191724
+surface=#1F1D2E
+surface_alt=#26233A
+text=#E0DEF4
+text_muted=#908CAA
+border=#403D52
+accent=#EBBCBA
+accent_hover=#F6C177
+selected=#C4A7E7
+success=#9CCFD8
+warning=#F6C177
+error=#EB6F92
+is_dark=true

@@ -1,0 +1,15 @@
+name=Sakura
+description=Dark charcoal with soft pink and cherry blossom accents
+background=#171319
+surface=#211A22
+surface_alt=#30212E
+text=#F8EAF1
+text_muted=#B99EAD
+border=#513747
+accent=#E89AB5
+accent_hover=#F7C4D5
+selected=#C77D9A
+success=#9BC995
+warning=#E7C17A
+error=#E98295
+is_dark=true

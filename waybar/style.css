@@ -90,7 +90,8 @@ window#waybar {
 
 #custom-archlogo {
     font-size: 16px;
-    color: @blue2;
+    /* Azul oficial do Arch Linux; não depende do tema ativo. */
+    color: #1793d1;
     margin: 6px 4px 6px 15px;
     padding: 0px 12px;
     background-color: @bg0;

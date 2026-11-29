@@ -60,16 +60,15 @@
     "buttons-grid#audio-actions": {
       "buttons-per-row": 2,
       "actions": [
-        {"label": "󰍬  Microphone", "type": "toggle", "command": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", "update-command": "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo false || echo true'"},
         {"label": "󰓃  Mixer", "command": "pavucontrol"}
       ]
     },
     "buttons-grid#quick-actions": {
       "buttons-per-row": 4,
       "actions": [
-        {"label": "󰖩\nWi-Fi", "command": "nm-connection-editor", "type": "toggle", "active": true},
-        {"label": "󰂯\nBluetooth", "command": "$HOME/.config/swaync/toggle_bluetooth.sh", "type": "toggle", "update-command": "sh -c 'rfkill list bluetooth | grep -q \"Soft blocked: no\" && echo true || echo false'"},
-        {"label": "󰌾\nVPN", "command": "sh -c 'flatpak run com.protonvpn.www &'", "type": "toggle", "update-command": "sh -c 'nmcli connection show --active 2>/dev/null | grep -qiE \"proton|pvpn\" && echo true || echo false'"},
+        {"label": "󰖩\nWi-Fi", "command": "$HOME/.config/swaync/toggle_wifi.sh", "type": "toggle", "update-command": "sh -c 'nmcli radio wifi 2>/dev/null | grep -qx enabled && echo true || echo false'"},
+        {"label": "󰂯\nBluetooth", "command": "$HOME/.config/swaync/toggle_bluetooth.sh", "type": "toggle", "update-command": "sh -c 'bluetoothctl devices Connected 2>/dev/null | grep -q \"^Device \" && echo true || echo false'"},
+        {"label": "󰌾\nVPN", "command": "$HOME/.config/swaync/toggle_vpn.sh", "type": "toggle", "update-command": "sh -c 'nmcli -t -f TYPE connection show --active 2>/dev/null | grep -qx vpn && echo true || echo false'"},
         {"label": "󰍜\nDND", "command": "swaync-client -d", "update-command": "swaync-client -D", "type": "toggle"},
         {"label": "󰖔\nNight", "command": "notify-send 'Night mode' 'hyprshade is not installed' -t 2500"},
         {"label": "󰒓\nSettings", "command": "nwg-look"},
