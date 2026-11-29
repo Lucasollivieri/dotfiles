@@ -8,7 +8,6 @@ case "$class" in
         hyprctl dispatch movetoworkspacesilent special:magic
         ;;
     *)
-        address="$(hyprctl -j activewindow | jq -r '.address // ""')"
-        [ -n "$address" ] && hyprctl dispatch closewindow "address=$address"
+        hyprctl eval "hl.dispatch(hl.dsp.window.close())"
         ;;
 esac
