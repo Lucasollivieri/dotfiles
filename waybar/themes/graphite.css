@@ -1,0 +1,82 @@
+* {
+    font-family: "Adwaita Sans", "JetBrainsMono Nerd Font Propo", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar { background: transparent; }
+
+#workspaces,
+#clock,
+#custom-weather,
+#battery,
+#network,
+#custom-power,
+#custom-notification,
+#tray,
+#pulseaudio,
+#custom-archlogo {
+    background: @bg0;
+    color: @fg;
+    border: 1px solid @bg2;
+    margin: 6px 4px;
+}
+
+#workspaces {
+    padding: 3px;
+    margin-left: 10px;
+    border-radius: 14px;
+}
+
+#workspaces button {
+    color: @grey0;
+    background: transparent;
+    padding: 0 10px;
+    margin: 2px;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+#workspaces button.active {
+    background: @green1;
+    color: @bg0;
+}
+
+#workspaces button:hover { background: @bg2; color: @fg; }
+#workspaces button.urgent { background: @red; color: @bg0; }
+
+#clock,
+#custom-weather,
+#battery,
+#network,
+#custom-power,
+#custom-notification,
+#tray,
+#pulseaudio,
+#custom-archlogo {
+    padding: 0 13px;
+    border-radius: 12px;
+}
+
+#custom-archlogo {
+    margin-left: 12px;
+    color: @blue;
+}
+
+#clock { color: @green1; }
+#custom-weather { color: @fg; }
+#battery, #battery.charging, #battery.plugged { color: @green; }
+#battery.critical:not(.charging) { color: @red; }
+#network { color: @aqua; }
+#network.disconnected { color: @grey0; }
+#pulseaudio { color: @blue2; }
+#pulseaudio.muted { color: @grey1; }
+#tray, #custom-notification { color: @purple; }
+#custom-power { color: @red; }

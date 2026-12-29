@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 
-active_vpn="$(nmcli -t -f NAME,TYPE connection show --active 2>/dev/null | awk -F: '$2 == "vpn" {print $1; exit}')"
+active_vpn="$(nmcli -t -f NAME,TYPE connection show --active 2>/dev/null | awk -F: '$2 == "vpn" || $2 == "wireguard" {print $1; exit}')"
 
 if [ -n "$active_vpn" ]; then
     nmcli connection down "$active_vpn" >/dev/null 2>&1 && \
@@ -9,7 +9,7 @@ if [ -n "$active_vpn" ]; then
     exit $?
 fi
 
-vpn="$(nmcli -t -f NAME,TYPE connection show 2>/dev/null | awk -F: '$2 == "vpn" {print $1; exit}')"
+vpn="$(nmcli -t -f NAME,TYPE connection show 2>/dev/null | awk -F: '$2 == "vpn" || $2 == "wireguard" {print $1; exit}')"
 if [ -n "$vpn" ]; then
     if nmcli connection up "$vpn" >/dev/null 2>&1; then
         notify-send -t 2500 "VPN" "$vpn conectada"

@@ -1,9 +1,14 @@
 configuration {
-    modi: "drun,run,window,filebrowser";
-    display-drun: "";
-    display-run: "";
-    display-window: "";
-    display-filebrowser: "";
+    modi: "drun,window,run,themes:~/.config/rofi/scripts/themes.sh,filebrowser";
+    display-drun: "Aplicativos";
+    display-window: "Janelas";
+    display-run: "Comandos";
+    display-themes: "Temas";
+    display-filebrowser: "Arquivos";
+    kb-mode-next: "Right,Shift+Right,Control+Tab";
+    kb-mode-previous: "Left,Shift+Left,Control+ISO_Left_Tab";
+    kb-move-char-back: "Control+b";
+    kb-move-char-forward: "Control+f";
     drun-display-format: "{name}";
     window-format: "{w}  ·  {c}";
 }
@@ -11,7 +16,7 @@ configuration {
 @import "~/.config/rofi/colors.rasi"
 
 * {
-    font: "JetBrainsMono Nerd Font 11";
+    font: "Adwaita Sans 11";
     background-color: transparent;
     text-color: @foreground;
     margin: 0;
@@ -28,55 +33,95 @@ window {
     border-color: @border;
     border-radius: 18px;
     background-color: @bg;
-    padding: 16px;
+    padding: 14px;
 }
 
-mainbox { spacing: 12px; children: [ inputbar, listbox ]; }
+mainbox {
+    spacing: 11px;
+    children: [ mode-switcher, inputbar, listbox ];
+}
+
+mode-switcher {
+    spacing: 5px;
+    background-color: transparent;
+}
+button {
+    expand: true;
+    horizontal-align: 0.5;
+    padding: 8px 7px;
+    border: 0px 0px 2px 0px;
+    border-color: transparent;
+    border-radius: 8px;
+    background-color: transparent;
+    font: "Adwaita Sans 11";
+    text-color: @muted;
+}
+button.selected.normal,
+button.selected.active {
+    background-color: @teal;
+    border: 0px 0px 2px 0px;
+    border-color: @teal-bright;
+    border-radius: 8px;
+    font: "Adwaita Sans Medium 11";
+    text-color: @bg;
+}
 
 inputbar {
     spacing: 10px;
-    padding: 12px 14px;
+    padding: 11px 13px;
     border: 1px;
-    border-color: @border;
+    border-color: #343B42;
     border-radius: 12px;
-    background-color: @background-alt;
-    children: [ prompt, entry ];
+    background-color: #181B1E;
+    children: [ textbox-prompt-colon, entry ];
 }
 
-prompt { text-color: @teal-bright; padding: 0 4px; }
+textbox-prompt-colon {
+    expand: false;
+    str: "";
+    font: "JetBrainsMono Nerd Font 12";
+    text-color: @teal-bright;
+    margin: 0 4px 0 0;
+}
 entry {
     expand: true;
-    placeholder: "Search applications, commands or windows";
+    placeholder: "Pesquisar neste modo…";
     placeholder-color: @muted;
     text-color: @foreground;
 }
 
-listbox { spacing: 8px; children: [ message, listview ]; }
-message { padding: 4px 8px; text-color: @muted; }
+listbox { spacing: 6px; children: [ message, listview ]; }
+message { padding: 3px 8px; text-color: @muted; }
 listview {
     columns: 1;
     lines: 7;
-    spacing: 5px;
+    spacing: 4px;
     fixed-height: true;
     scrollbar: false;
 }
 
 element {
-    padding: 10px 12px;
-    spacing: 12px;
+    padding: 8px 10px;
+    spacing: 10px;
+    border: 1px;
+    border-color: transparent;
     border-radius: 10px;
     background-color: transparent;
 }
-element selected.normal { background-color: @selected; text-color: @bg; }
-element normal.active { background-color: @background-alt; }
-element-text { text-color: inherit; vertical-align: 0.5; }
-element-icon { size: 28px; }
-
-mode-switcher { spacing: 6px; }
-mode-switcher button {
-    padding: 7px 10px;
-    border-radius: 8px;
-    background-color: @background-alt;
-    text-color: @muted;
+element normal { text-color: @foreground; }
+element selected.normal {
+    background-color: @teal;
+    border-color: @border;
+    text-color: @bg;
 }
-mode-switcher button selected { background-color: @teal; text-color: @bg; }
+element normal.active {
+    background-color: #20262B;
+    border-color: #303840;
+}
+element selected.active {
+    background-color: @teal;
+    border-color: @teal-bright;
+    text-color: @bg;
+}
+element-text { text-color: inherit; vertical-align: 0.5; }
+element-icon { size: 26px; vertical-align: 0.5; }

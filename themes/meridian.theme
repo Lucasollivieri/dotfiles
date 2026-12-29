@@ -1,0 +1,15 @@
+name=Meridian
+description=Minimal monochrome palette inspired by the Meridian Obsidian theme
+background=#111111
+surface=#141414
+surface_alt=#1C1C1C
+text=#CCCCCC
+text_muted=#707070
+border=#303030
+accent=#B5B3B1
+accent_hover=#E5E3E1
+selected=#888888
+success=#A8B5A0
+warning=#C8B58A
+error=#C98282
+is_dark=true

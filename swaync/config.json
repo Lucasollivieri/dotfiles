@@ -6,11 +6,11 @@
   "control-center-layer": "top",
   "layer-shell": true,
   "cssPriority": "user",
-  "control-center-width": 430,
-  "control-center-margin-top": 14,
-  "control-center-margin-bottom": 14,
-  "control-center-margin-right": 14,
-  "control-center-margin-left": 14,
+  "control-center-width": 400,
+  "control-center-margin-top": 10,
+  "control-center-margin-bottom": 10,
+  "control-center-margin-right": 10,
+  "control-center-margin-left": 10,
   "notification-2fa-action": false,
   "notification-inline-replies": true,
   "notification-grouping": true,
@@ -20,8 +20,7 @@
     "updates-app": {"state": "enabled", "override-urgency": "low", "app-name": "(?i)update|updates|atualiz|pacman|yay|apt|dnf|upgrade"},
     "updates-summary": {"state": "enabled", "override-urgency": "low", "summary": "(?i)update|updates|atualiz|upgrade"}
   },
-  "notification-window-width": 430,
-  "notification-icon-size": 40,
+  "notification-window-width": 400,
   "notification-body-image-height": 180,
   "notification-body-image-width": 220,
   "timeout": 8,
@@ -30,62 +29,62 @@
   "fit-to-screen": true,
   "keyboard-shortcuts": true,
   "image-visibility": "when-available",
-  "transition-time": 220,
+  "transition-time": 150,
   "hide-on-clear": true,
   "hide-on-action": true,
   "script-fail-notify": true,
   "widgets": [
-    "label#header",
-    "buttons-grid#power-actions",
+    "buttons-grid#header",
+    "label#date",
+    "buttons-grid#connectivity",
+    "buttons-grid#shortcuts",
     "volume",
-    "buttons-grid#audio-actions",
-    "buttons-grid#quick-actions",
     "buttons-grid#sysinfo-grid",
     "mpris",
-    "title#notifications",
+    "title#noti-title",
     "notifications"
   ],
   "widget-config": {
-    "label#header": {"max-lines": 3, "text": "󰀄  Loading user@host…\n󰥔  Uptime: loading  ·  Updates: --"},
-    "buttons-grid#power-actions": {
+    "buttons-grid#header": {
       "buttons-per-row": 4,
       "actions": [
-        {"label": "󰌾\nLock", "command": "loginctl lock-session"},
-        {"label": "󰍃\nLogout", "command": "hyprctl dispatch exit"},
-        {"label": "󰐥\nPower", "command": "systemctl poweroff"},
-        {"label": "󰗼\nTheme", "command": "$HOME/.dotfiles/theme-selector.sh"}
+        {"label": "--:--", "command": "true"},
+        {"label": "󰌾", "command": "loginctl lock-session"},
+        {"label": "󰍃", "command": "hyprctl dispatch exit"},
+        {"label": "󰐥", "command": "systemctl poweroff"}
+      ]
+    },
+    "label#date": {"max-lines": 1, "text": "Carregando data…"},
+    "buttons-grid#connectivity": {
+      "buttons-per-row": 2,
+      "actions": [
+        {"label": "󰖩  Wi-Fi\nDesconectado", "command": "$HOME/.config/swaync/toggle_wifi.sh", "type": "toggle", "update-command": "nmcli -t -f TYPE connection show --active 2>/dev/null | grep -qx 802-11-wireless && echo true || echo false"},
+        {"label": "󰂯  Bluetooth\nDesativado", "command": "$HOME/.config/swaync/toggle_bluetooth.sh", "type": "toggle", "update-command": "bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' && echo true || echo false"},
+        {"label": "󰌾  VPN\nDesconectada", "command": "$HOME/.config/swaync/toggle_vpn.sh", "type": "toggle", "update-command": "nmcli -t -f TYPE connection show --active 2>/dev/null | grep -Eq '^(vpn|wireguard)$' && echo true || echo false"},
+        {"label": "󰍜  Não perturbe\nDesativado", "command": "swaync-client -d", "type": "toggle", "update-command": "swaync-client -D | grep -qi true && echo true || echo false"}
+      ]
+    },
+    "buttons-grid#shortcuts": {
+      "buttons-per-row": 5,
+      "actions": [
+        {"label": "󰖔\nNoturno", "command": "if command -v hyprshade >/dev/null 2>&1; then hyprshade toggle; else notify-send 'Modo noturno' 'Instale hyprshade para usar este controle' -t 2500; fi"},
+        {"label": "󰍬\nMicrofone", "command": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", "type": "toggle", "update-command": "wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo false || echo true"},
+        {"label": "󰏘\nTema", "command": "$HOME/.dotfiles/theme-selector.sh"},
+        {"label": "󰒓\nAjustes", "command": "nwg-look"},
+        {"label": "󰓃\nMixer", "command": "pavucontrol"}
       ]
     },
     "volume": {"label": "󰕾", "show-per-app": false},
-    "buttons-grid#audio-actions": {
-      "buttons-per-row": 2,
-      "actions": [
-        {"label": "󰓃  Mixer", "command": "pavucontrol"}
-      ]
-    },
-    "buttons-grid#quick-actions": {
-      "buttons-per-row": 4,
-      "actions": [
-        {"label": "󰖩\nWi-Fi", "command": "$HOME/.config/swaync/toggle_wifi.sh", "type": "toggle", "update-command": "sh -c 'nmcli radio wifi 2>/dev/null | grep -qx enabled && echo true || echo false'"},
-        {"label": "󰂯\nBluetooth", "command": "$HOME/.config/swaync/toggle_bluetooth.sh", "type": "toggle", "update-command": "sh -c 'bluetoothctl devices Connected 2>/dev/null | grep -q \"^Device \" && echo true || echo false'"},
-        {"label": "󰌾\nVPN", "command": "$HOME/.config/swaync/toggle_vpn.sh", "type": "toggle", "update-command": "sh -c 'nmcli -t -f TYPE connection show --active 2>/dev/null | grep -qx vpn && echo true || echo false'"},
-        {"label": "󰍜\nDND", "command": "swaync-client -d", "update-command": "swaync-client -D", "type": "toggle"},
-        {"label": "󰖔\nNight", "command": "notify-send 'Night mode' 'hyprshade is not installed' -t 2500"},
-        {"label": "󰒓\nSettings", "command": "nwg-look"},
-        {"label": "󰍬\nMic", "command": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", "type": "toggle", "update-command": "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo false || echo true'"},
-        {"label": "󰗼\nNetwork", "command": "nm-connection-editor"}
-      ]
-    },
     "buttons-grid#sysinfo-grid": {
       "buttons-per-row": 4,
       "actions": [
         {"label": "CPU\n--", "command": "true"},
         {"label": "RAM\n--", "command": "true"},
-        {"label": "DISK\n--", "command": "true"},
-        {"label": "NET\n--", "command": "true"}
+        {"label": "DISCO\n--", "command": "true"},
+        {"label": "REDE\n--", "command": "true"}
       ]
     },
-    "title#notifications": {"text": "Notifications", "clear-all-button": true, "button-text": "󰎟  Clear all"},
-    "mpris": {"image-size": 76, "image-radius": 10}
+    "title#noti-title": {"text": "Notificações", "clear-all-button": true, "button-text": "Limpar tudo 󰎟"},
+    "mpris": {"show-album-art": "when-available", "autohide": true}
   }
 }

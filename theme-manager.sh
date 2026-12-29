@@ -155,6 +155,15 @@ render_gtk_css() {
 @define-color theme_selected_bg_color $accent;
 @define-color theme_selected_fg_color $background;
 @define-color borders $border;
+
+/* Nautilus: reduzir a altura das linhas na visualização em lista. */
+columnview row {
+  min-height: 28px;
+}
+columnview row > cell {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
 EOF
   cp "$ROOT/gtk-3.0/gtk.css" "$ROOT/gtk-4.0/gtk.css"
 }
@@ -164,6 +173,10 @@ render_swaync_tokens() {
 @define-color bg_main $background;
 @define-color card $surface;
 @define-color card_alt $surface_alt;
+@define-color button $surface_alt;
+@define-color secondary $surface_alt;
+@define-color active $selected;
+@define-color track $border;
 @define-color accent $accent;
 @define-color accent_light $accent_hover;
 @define-color selected $selected;
@@ -173,7 +186,7 @@ render_swaync_tokens() {
 @define-color inactive $surface_alt;
 @define-color danger $error;
 EOF
-  sed -i 's#@import "themes/abyssal-teal.css";#@import "themes/current.css";#' "$ROOT/swaync/style.css"
+  sed -i 's#@import "themes/slate-blue.css";#@import "themes/current.css";#' "$ROOT/swaync/style.css"
 }
 
 apply_gtk() {
@@ -205,13 +218,13 @@ printf '%s\n' "$THEME_ID" > "$CURRENT"
 printf '%s theme=%s failures=%s\n' "$(date -Is)" "$THEME_ID" "${failures[*]:-none}" >> "$LOG"
 
 swaync-client -R >/dev/null 2>&1 || failures+=(swaync-reload)
+swaync-client --reload-css >/dev/null 2>&1 || failures+=(swaync-css-reload)
 hyprctl reload >/dev/null 2>&1 || failures+=(hypr-reload)
 pkill -USR1 kitty >/dev/null 2>&1 || true
 pkill -SIGUSR2 waybar >/dev/null 2>&1 || true
-# Garante uma Waybar em cada monitor, inclusive após troca de tema.
+# Reinicia a Waybar com o estilo selecionado, sem perder a seleção visual.
 if need waybar; then
-  pkill -x waybar >/dev/null 2>&1 || true
-  waybar >/dev/null 2>&1 &
+  "$ROOT/waybar/scripts/switch-theme.sh" --restart || failures+=(waybar-restart)
 fi
 notify-send "Theme applied" "$name — $description" -t 2500 || true
 [ "${#failures[@]}" -eq 0 ] || { printf 'Warnings: %s\n' "${failures[*]}" >&2; exit 1; }

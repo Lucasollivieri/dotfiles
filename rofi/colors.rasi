@@ -1,13 +1,13 @@
 * {
-    bg:             #0D1014;
-    bg-highlight:   #252B33;
-    fg:             #E9EDF2;
-    muted:          #9AA5B1;
-    teal:           #9DB7D0;
-    teal-bright:    #D3E2F0;
-    border-color:   #39434F;
-    inactive:       #252B33;
-    red:            #D9828B;
+    bg:             #101214;
+    bg-highlight:   #22272B;
+    fg:             #E6E8EA;
+    muted:          #969EA6;
+    teal:           #AEB8C2;
+    teal-bright:    #D7DEE4;
+    border-color:   #343B42;
+    inactive:       #22272B;
+    red:            #D58B8B;
     background:     @bg;
     background-alt: @bg-highlight;
     foreground:     @fg;

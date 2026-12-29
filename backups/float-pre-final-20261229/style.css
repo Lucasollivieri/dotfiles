@@ -1,0 +1,120 @@
+@import "../../colors/colors.css";
+
+/* Float accents follow the desktop palette while softening its surfaces. */
+@define-color float_bg #191C22;
+@define-color float_border #343B46;
+@define-color float_text #E3E8EF;
+@define-color float_muted #9AA5B3;
+@define-color float_accent #9CCBFB;
+@define-color float_surface #252B34;
+
+* {
+    font-family: "Adwaita Sans", "JetBrainsMono Nerd Font Propo", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+window#waybar {
+    color: @float_text;
+    background-color: @float_bg;
+    border: 1px solid @float_border;
+    border-radius: 12px;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    margin: 0 5px;
+    padding: 0 2px;
+}
+
+#custom-archlogo,
+#clock,
+#custom-clock,
+#custom-weather,
+#tray,
+#workspaces,
+#pulseaudio,
+#network,
+#battery,
+#custom-notification,
+#custom-power {
+    background: transparent;
+    color: @float_text;
+    padding: 0 8px;
+    margin: 7px 0;
+    border-radius: 0;
+}
+
+#custom-archlogo {
+    color: @float_accent;
+    font-size: 16px;
+    padding-left: 10px;
+}
+#clock,
+#custom-clock { color: @float_text; }
+#custom-weather { color: @float_muted; font-size: 12px; }
+#tray { color: @float_muted; }
+#pulseaudio { color: @float_text; }
+#network { color: @float_muted; }
+#network.disconnected { color: @float_muted; }
+#battery, #battery.charging, #battery.plugged { color: @float_muted; }
+#battery.critical:not(.charging) { color: @float_accent; }
+
+#custom-notification {
+    color: @float_accent;
+    background-color: @float_surface;
+    border-radius: 9px;
+    margin: 8px 2px;
+    padding: 0 9px;
+}
+#custom-power {
+    color: #D99AA2;
+    padding-right: 11px;
+}
+
+#workspaces {
+    min-height: 0;
+    padding: 0 5px;
+    margin: 7px 2px;
+}
+#workspaces button {
+    color: transparent;
+    font-size: 1px;
+    background: transparent;
+    min-width: 8px;
+    min-height: 0;
+    padding: 0;
+    margin: 0 4px;
+    border: none;
+    box-shadow: none;
+}
+#workspaces button label {
+    color: transparent;
+    font-size: 1px;
+    min-height: 0;
+    padding: 0 3px;
+    margin: 10px 0;
+    background-color: @float_muted;
+    border: none;
+    border-radius: 5px;
+    transition: padding 180ms ease, background-color 180ms ease;
+}
+#workspaces button.empty label {
+    background-color: transparent;
+    border: 1px solid @float_surface;
+    padding: 0 2px;
+}
+#workspaces button.active label {
+    background-color: @float_accent;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+#workspaces button.urgent label { background-color: #D99AA2; }
+#workspaces button:hover label { background-color: #B5D9FA; }
+#workspaces button.empty:hover label { background-color: @float_surface; }

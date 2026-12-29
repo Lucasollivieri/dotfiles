@@ -1,0 +1,175 @@
+@import "../../colors/colors.css";
+
+/* Float accents follow the desktop palette while softening its surfaces. */
+@define-color float_bg @bg0;
+@define-color float_border @bg3;
+@define-color float_text @fg;
+@define-color float_muted @grey0;
+@define-color float_accent @blue;
+@define-color float_surface @bg2;
+@define-color float_empty @bg1;
+@define-color float_occupied @bg4;
+@define-color float_hover @blue2;
+@define-color float_alert @red;
+
+* {
+    font-family: "Adwaita Sans", "JetBrainsMono Nerd Font Propo", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+window#waybar {
+    color: @float_text;
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+window#waybar > box {
+    background-color: @float_bg;
+    background-image: none;
+    background-clip: padding-box;
+    border: 1px solid @float_border;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+/* GTK draws a separate decoration node around layer-shell windows. */
+window#waybar decoration {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    margin: 0 5px;
+    padding: 0 2px;
+}
+
+#custom-archlogo,
+#clock,
+#custom-clock,
+#custom-weather,
+#tray,
+#workspaces,
+#pulseaudio,
+#network,
+#battery,
+#custom-notification,
+#custom-power {
+    background: transparent;
+    color: @float_text;
+    padding: 0 8px;
+    margin: 3px 0;
+    border-radius: 0;
+}
+
+#custom-archlogo {
+    color: @float_accent;
+    font-size: 16px;
+    padding-left: 10px;
+}
+#clock,
+#custom-clock { color: @float_text; }
+#custom-weather { color: @float_muted; font-size: 12px; }
+#tray { color: @float_muted; }
+#pulseaudio { color: @float_text; }
+#network { color: @float_muted; }
+#network.disconnected { color: @float_muted; }
+#battery, #battery.charging, #battery.plugged { color: @float_muted; }
+#battery.critical:not(.charging) { color: @float_accent; }
+
+#custom-notification {
+    color: @float_accent;
+    background-color: @float_surface;
+    border-radius: 9px;
+    margin: 4px 2px;
+    padding: 0 9px;
+}
+#custom-power {
+    color: @float_alert;
+    padding-right: 11px;
+}
+
+/* Keep the right group readable without adding another row of capsules. */
+#pulseaudio,
+#network,
+#custom-notification,
+#custom-power {
+    padding-left: 10px;
+    padding-right: 10px;
+    transition: color 180ms ease, background-color 180ms ease;
+}
+#custom-archlogo,
+#pulseaudio:hover,
+#network:hover,
+#custom-power:hover {
+    transition: color 180ms ease;
+}
+#pulseaudio:hover,
+#network:hover { color: @float_accent; }
+#custom-power:hover { color: @float_text; }
+#custom-archlogo:hover { color: @float_hover; }
+#custom-notification:hover { background-color: @float_border; }
+
+/* Match Waybar tooltips to the Float surface and outline. */
+tooltip {
+    color: @float_text;
+    background-color: @float_bg;
+    border: 1px solid @float_border;
+    border-radius: 8px;
+    box-shadow: none;
+}
+tooltip label {
+    color: @float_text;
+    padding: 4px 6px;
+}
+
+#workspaces {
+    min-height: 0;
+    padding: 0 5px;
+    margin: 3px 2px;
+}
+#workspaces button {
+    color: transparent;
+    font-size: 1px;
+    background: transparent;
+    min-width: 8px;
+    min-height: 0;
+    padding: 0;
+    margin: 0 4px;
+    border: none;
+    box-shadow: none;
+}
+#workspaces button label {
+    color: transparent;
+    font-size: 1px;
+    min-height: 0;
+    padding: 0 3px;
+    margin: 10px 0;
+    background-color: @float_occupied;
+    border: none;
+    border-radius: 5px;
+    transition: padding 180ms ease, background-color 180ms ease;
+}
+#workspaces button.empty label {
+    background-color: @float_empty;
+    border: none;
+    padding: 0 3px;
+}
+#workspaces button.active label {
+    background-color: @float_accent;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+#workspaces button.urgent label { background-color: @float_alert; }
+#workspaces button:hover label { background-color: @float_hover; }
+#workspaces button.empty:hover label { background-color: @float_surface; }

@@ -34,8 +34,11 @@ hl.window_rule({
     match = { class = "^([Xx]dg-desktop-portal-gtk|[Xx]dg-desktop-portal-gnome|[Xx]dg-desktop-portal-kde|[Xx]dg-desktop-portal-hyprland)$" },
     float = true,
     center = true,
-    stay_focused = true,
-    size = "900 600",
+    no_shadow = true,
+    no_blur = true,
+    border_size = 0,
+    rounding = 10,
+    -- Preserve the file chooser's native size; fixed sizing causes oversized dialogs.
 })
 
 hl.window_rule({
@@ -43,8 +46,7 @@ hl.window_rule({
     match = { title = "^(Abrir arquivo|Open File|Salvar como|Save As|Selecionar arquivo|Select a File|Escolher arquivo|Choose Files|Abrir pastas?|Open Folder|Enviar arquivo|File Upload|.*wants to open.*|.*wants to save.*|.*quer abrir.*|.*quer salvar.*)$" },
     float = true,
     center = true,
-    stay_focused = true,
-    size = "900 600",
+    -- Preserve the file chooser's native size; fixed sizing causes oversized dialogs.
 })
 
 hl.window_rule({

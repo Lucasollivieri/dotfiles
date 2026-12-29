@@ -1,0 +1,15 @@
+name=Caelestia
+description=Caelestia default dark scheme: deep teal-black surfaces with seafoam accents
+background=#0A0F0F
+surface=#131B1A
+surface_alt=#1D2827
+text=#DCE8E6
+text_muted=#A2ADAC
+border=#3F4A49
+accent=#9BD0CC
+accent_hover=#B7EDE9
+selected=#255B58
+success=#B5CCBA
+warning=#D3FAE8
+error=#FA746F
+is_dark=true

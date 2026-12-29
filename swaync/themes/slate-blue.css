@@ -1,0 +1,15 @@
+/* SwayNC slate-blue palette */
+@define-color bg_main #0E1217;
+@define-color card #181E26;
+@define-color button #232B35;
+@define-color secondary #1E252E;
+@define-color active #354A60;
+@define-color accent #8DA9C4;
+@define-color accent_light #B7C9DA;
+@define-color selected #526B84;
+@define-color text_main #E2E8F0;
+@define-color text_secondary #94A3B8;
+@define-color border #303B48;
+@define-color track #303945;
+@define-color inactive #232B35;
+@define-color danger #D9828B;

@@ -1,13 +1,6 @@
 #!/bin/sh
 
-# Fecha janelas normalmente, mas oculta o Telegram na workspace especial.
-class="$(hyprctl -j activewindow | jq -r '.class // ""' | tr '[:upper:]' '[:lower:]')"
+#!/bin/sh
 
-case "$class" in
-    *telegram*)
-        hyprctl dispatch movetoworkspacesilent special:magic
-        ;;
-    *)
-        hyprctl eval "hl.dispatch(hl.dsp.window.close())"
-        ;;
-esac
+# Fecha a janela ativa; o Telegram segue o mesmo comportamento do sistema.
+hyprctl eval "hl.dispatch(hl.dsp.window.close())"

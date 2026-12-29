@@ -1,0 +1,13 @@
+[Unit]
+Description=Live SwayNC clock, connectivity and system metrics
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/bash -c 'for i in {1..30}; do /usr/bin/swaync-client -D >/dev/null 2>&1 && exit 0; sleep 1; done; exit 1'
+ExecStart=%h/.config/swaync/update_clock.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
